@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Nunito:wght@400;500;600;700;800;900&family=Dancing+Script:wght@600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: #F8F2E6;
+  --cream-dark: #EFE5CC;
+  --beige: #E2CEAE;
+  --brown: #8B5E3C;
+  --brown-dark: #5C3D1E;
+  --green: #5A8A5A;
+  --green-dark: #3D6B3D;
+  --green-pale: #EAF3EA;
+  --white: #FFFDF8;
+  --text: #2D1F0E;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+
+  /*
+    Navbar cao 95px (92px div + 3px accent strip ở đầu).
+    Tăng từ 88px → 95px để tránh content bị che khuất.
+  */
+  padding-top: 95px;
+}
+
+/* FIX IMG */
+img {
+  width: 100%;
+  display: block;
+}
+
+/* FIX LINK */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* FIX BUTTON */
+button {
+  border: none;
+  outline: none;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* FIX LIST */
+ul, ol {
+  list-style: none;
+}
+
+/* HEADINGS */
+h1, h2, h3, h4, h5 {
+  font-family: 'Playfair Display', serif;
+  line-height: 1.2;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #EFE5CC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#8B5E3C, #5A8A5A);
+  border-radius: 999px;
+}

@@ -1,0 +1,11 @@
+.footer{
+  background:#1f2a1f;
+  color:white;
+  padding:80px 0;
+  text-align:center;
+}
+
+.footer p{
+  margin-top:20px;
+  opacity:.8;
+}

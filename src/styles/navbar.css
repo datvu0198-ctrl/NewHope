@@ -1,0 +1,10 @@
+/* ── Ẩn mobile drawer & overlay trên desktop ── */
+@media (min-width: 1024px) {
+  #mobile-drawer {
+    display: none !important;
+  }
+
+  #mobile-overlay {
+    display: none !important;
+  }
+}
