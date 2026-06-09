@@ -25,8 +25,8 @@ export default function Stats() {
         <div
           style={{
             display:"grid",
-            gridTemplateColumns:"repeat(3,1fr)",
-            gap:"30px"
+            gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",
+            gap:"24px"
           }}
         >
 
@@ -36,7 +36,7 @@ export default function Stats() {
               key={index}
               style={{
                 background:"white",
-                padding:"40px",
+                padding:"32px 20px",
                 borderRadius:"24px",
                 textAlign:"center",
                 boxShadow:"0 10px 30px rgba(0,0,0,0.05)"
@@ -46,7 +46,7 @@ export default function Stats() {
               <h2
                 style={{
                   color:"#6ea06a",
-                  fontSize:"42px"
+                  fontSize:"clamp(2rem,5vw,3rem)"
                 }}
               >
                 {item.number}
