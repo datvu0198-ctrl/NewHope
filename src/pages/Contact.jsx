@@ -1,5 +1,6 @@
+
 import "../styles/contact.css"
-import { useState } from "react"
+
 import {
   FaMapMarkerAlt,
   FaPhoneAlt,
@@ -7,38 +8,9 @@ import {
   FaClock,
   FaFacebookF,
   FaInstagram,
-  FaPaperPlane,
 } from "react-icons/fa"
 
 function Contact() {
-  const [form, setForm] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    child_age: "",
-    message: "",
-  })
-
-  const [sent, setSent] = useState(false)
-
-  const handleSubmit = (e) => {
-    e.preventDefault()
-
-    setSent(true)
-
-    setTimeout(() => {
-      setSent(false)
-    }, 3000)
-
-    setForm({
-      name: "",
-      phone: "",
-      email: "",
-      child_age: "",
-      message: "",
-    })
-  }
-
   const info = [
     {
       icon: <FaMapMarkerAlt />,
@@ -143,11 +115,19 @@ function Contact() {
             {/* SOCIAL */}
             <div className="socials">
 
-              <a href="#">
+              <a
+                href="https://facebook.com"
+                target="_blank"
+                rel="noreferrer"
+              >
                 <FaFacebookF />
               </a>
 
-              <a href="#">
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noreferrer"
+              >
                 <FaInstagram />
               </a>
 
@@ -184,132 +164,123 @@ function Contact() {
               <div className="form-top">
 
                 <span className="form-badge">
-                  ✨ Đăng Ký Tư Vấn
+                  ✨ Liên Hệ Nhanh
                 </span>
 
-                <h2>Gửi Tin Nhắn</h2>
+                <h2>Tư Vấn Tuyển Sinh</h2>
 
                 <p>
-                  Điền thông tin để nhận tư vấn miễn phí từ đội ngũ chuyên môn.
+                  Chọn phương thức liên hệ thuận tiện nhất để nhận tư vấn
+                  từ đội ngũ New Hope.
                 </p>
 
               </div>
 
-              {sent && (
-                <div className="success-alert">
-                  ✅ Tin nhắn đã được gửi thành công!
-                </div>
-              )}
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "18px",
+                  marginTop: "30px",
+                }}
+              >
 
-              <form onSubmit={handleSubmit}>
+                <a
+                  href="https://zalo.me/0909999999"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="submit-btn"
+                  style={{
+                    textDecoration: "none",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: "10px",
+                  }}
+                >
+                  💬 Tư Vấn Qua Zalo
+                </a>
 
-                <div className="form-grid">
+                <a
+                  href="https://m.me/yourfanpage"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="submit-btn"
+                  style={{
+                    textDecoration: "none",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: "10px",
+                  }}
+                >
+                  📘 Chat Messenger
+                </a>
 
-                  <div className="input-group">
+                <a
+                  href="tel:0909999999"
+                  className="submit-btn"
+                  style={{
+                    textDecoration: "none",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: "10px",
+                  }}
+                >
+                  ☎️ Gọi Hotline
+                </a>
 
-                    <label>Họ Và Tên</label>
+                <a
+                  href="https://maps.google.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="submit-btn"
+                  style={{
+                    textDecoration: "none",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: "10px",
+                  }}
+                >
+                  📍 Xem Đường Đi
+                </a>
 
-                    <input
-                      type="text"
-                      placeholder="Nguyễn Văn A"
-                      value={form.name}
-                      onChange={(e) =>
-                        setForm({
-                          ...form,
-                          name: e.target.value,
-                        })
-                      }
-                    />
+              </div>
 
-                  </div>
+              <div
+                style={{
+                  marginTop: "35px",
+                  padding: "24px",
+                  borderRadius: "20px",
+                  background: "#f7faf5",
+                  textAlign: "center",
+                }}
+              >
 
-                  <div className="input-group">
+                <h3
+                  style={{
+                    marginBottom: "10px",
+                    color: "#4d7c4d",
+                  }}
+                >
+                  🎓 Tuyển Sinh Năm Học 2026
+                </h3>
 
-                    <label>Số Điện Thoại</label>
+                <p
+                  style={{
+                    margin: 0,
+                    color: "#666",
+                    lineHeight: 1.7,
+                  }}
+                >
+                  Nhận tư vấn miễn phí về chương trình học,
+                  học phí, lịch tham quan trường và các ưu đãi
+                  dành cho học sinh mới.
+                </p>
 
-                    <input
-                      type="tel"
-                      placeholder="0909 xxx xxx"
-                      value={form.phone}
-                      onChange={(e) =>
-                        setForm({
-                          ...form,
-                          phone: e.target.value,
-                        })
-                      }
-                    />
-
-                  </div>
-
-                </div>
-
-                <div className="form-grid">
-
-                  <div className="input-group">
-
-                    <label>Email</label>
-
-                    <input
-                      type="email"
-                      placeholder="example@gmail.com"
-                      value={form.email}
-                      onChange={(e) =>
-                        setForm({
-                          ...form,
-                          email: e.target.value,
-                        })
-                      }
-                    />
-
-                  </div>
-
-                  <div className="input-group">
-
-                    <label>Độ Tuổi Của Bé</label>
-
-                    <input
-                      type="text"
-                      placeholder="Ví dụ: 4 tuổi"
-                      value={form.child_age}
-                      onChange={(e) =>
-                        setForm({
-                          ...form,
-                          child_age: e.target.value,
-                        })
-                      }
-                    />
-
-                  </div>
-
-                </div>
-
-                <div className="input-group">
-
-                  <label>Nội Dung</label>
-
-                  <textarea
-                    rows="5"
-                    placeholder="Chia sẻ điều bạn muốn tư vấn..."
-                    value={form.message}
-                    onChange={(e) =>
-                      setForm({
-                        ...form,
-                        message: e.target.value,
-                      })
-                    }
-                  ></textarea>
-
-                </div>
-
-                <button type="submit" className="submit-btn">
-
-                  <FaPaperPlane />
-
-                  Gửi Yêu Cầu Tư Vấn
-
-                </button>
-
-              </form>
+              </div>
 
             </div>
 
