@@ -7,25 +7,32 @@ import {
   FaEnvelope,
   FaClock,
   FaFacebookF,
-  FaInstagram,
 } from "react-icons/fa"
 
 function Contact() {
+  const contactInfo = {
+    hotline: "0868682059",
+    zalo: "0868682059",
+    address: "91 Đường số 59, P. An Hội Tây, TP.HCM",
+    fanpage:
+      "https://www.facebook.com/share/1GswgRhBUJ/?mibextid=wwXIfr",
+  }
+
   const info = [
     {
       icon: <FaMapMarkerAlt />,
       title: "Địa Chỉ",
-      text: "123 Đường ABC, Quận 7, TP.HCM",
+      text: contactInfo.address,
     },
     {
       icon: <FaPhoneAlt />,
-      title: "Điện Thoại",
-      text: "0909 999 999",
+      title: "Hotline",
+      text: "086 868 2059",
     },
     {
       icon: <FaEnvelope />,
-      title: "Email",
-      text: "info@newhopestars.edu.vn",
+      title: "Fanpage Facebook",
+      text: "New Hope Stars",
     },
     {
       icon: <FaClock />,
@@ -36,15 +43,12 @@ function Contact() {
 
   return (
     <div className="contact-page">
-
       {/* HERO */}
       <section className="contact-hero">
-
         <div className="hero-circle one"></div>
         <div className="hero-circle two"></div>
 
         <div className="contact-container hero-content">
-
           <div className="contact-badge">
             📞 Liên Hệ Với Chúng Tôi
           </div>
@@ -56,24 +60,19 @@ function Contact() {
           </h1>
 
           <p className="contact-subtitle">
-            Đội ngũ New Hope luôn sẵn sàng lắng nghe và đồng hành
-            cùng phụ huynh trong hành trình phát triển của bé yêu.
+            Đội ngũ New Hope Stars luôn sẵn sàng đồng hành cùng
+            phụ huynh, tư vấn chương trình học và giải đáp mọi
+            thắc mắc về tuyển sinh.
           </p>
-
         </div>
-
       </section>
 
       {/* MAIN */}
       <section className="contact-main">
-
         <div className="contact-container contact-grid">
-
           {/* LEFT */}
           <div>
-
             <div className="section-intro">
-
               <span className="section-tag">
                 THÔNG TIN LIÊN HỆ
               </span>
@@ -84,85 +83,60 @@ function Contact() {
               </h2>
 
               <p>
-                Chúng tôi luôn sẵn sàng hỗ trợ và giải đáp mọi thắc mắc
-                từ phụ huynh.
+                Chúng tôi luôn sẵn sàng hỗ trợ và giải đáp mọi
+                thắc mắc từ phụ huynh.
               </p>
-
             </div>
 
             <div className="info-list">
-
               {info.map((item, index) => (
                 <div className="info-card" key={index}>
-
                   <div className="info-icon">
                     {item.icon}
                   </div>
 
                   <div>
-
                     <h4>{item.title}</h4>
-
                     <p>{item.text}</p>
-
                   </div>
-
                 </div>
               ))}
-
             </div>
 
             {/* SOCIAL */}
             <div className="socials">
-
               <a
-                href="https://facebook.com"
+                href={contactInfo.fanpage}
                 target="_blank"
                 rel="noreferrer"
+                aria-label="Facebook"
               >
                 <FaFacebookF />
               </a>
-
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <FaInstagram />
-              </a>
-
             </div>
 
             {/* MAP */}
             <div className="map-card">
-
               <div className="map-overlay"></div>
 
               <div className="map-content">
-
                 <div className="map-icon">
                   🏫
                 </div>
 
-                <h3>New Hope</h3>
+                <h3>New Hope Stars</h3>
 
-                <p>123 Đường ABC, Quận 7, TP.HCM</p>
-
+                <p>{contactInfo.address}</p>
               </div>
-
             </div>
-
           </div>
 
           {/* RIGHT */}
           <div className="form-wrapper">
-
             <div className="form-glow"></div>
 
             <div className="contact-form-box">
-
               <div className="form-top">
-
                 <span className="form-badge">
                   ✨ Liên Hệ Nhanh
                 </span>
@@ -170,10 +144,9 @@ function Contact() {
                 <h2>Tư Vấn Tuyển Sinh</h2>
 
                 <p>
-                  Chọn phương thức liên hệ thuận tiện nhất để nhận tư vấn
-                  từ đội ngũ New Hope.
+                  Chọn phương thức liên hệ thuận tiện nhất để
+                  nhận tư vấn từ đội ngũ New Hope Stars.
                 </p>
-
               </div>
 
               <div
@@ -184,9 +157,8 @@ function Contact() {
                   marginTop: "30px",
                 }}
               >
-
                 <a
-                  href="https://zalo.me/0909999999"
+                  href={`https://zalo.me/${contactInfo.zalo}`}
                   target="_blank"
                   rel="noreferrer"
                   className="submit-btn"
@@ -202,7 +174,7 @@ function Contact() {
                 </a>
 
                 <a
-                  href="https://m.me/yourfanpage"
+                  href={contactInfo.fanpage}
                   target="_blank"
                   rel="noreferrer"
                   className="submit-btn"
@@ -214,11 +186,11 @@ function Contact() {
                     gap: "10px",
                   }}
                 >
-                  📘 Chat Messenger
+                  📘 Truy Cập Fanpage
                 </a>
 
                 <a
-                  href="tel:0909999999"
+                  href={`tel:${contactInfo.hotline}`}
                   className="submit-btn"
                   style={{
                     textDecoration: "none",
@@ -228,11 +200,11 @@ function Contact() {
                     gap: "10px",
                   }}
                 >
-                  ☎️ Gọi Hotline
+                  ☎️ Gọi Hotline 086 868 2059
                 </a>
 
                 <a
-                  href="https://maps.google.com"
+                  href="https://maps.google.com/?q=91+Đường+số+59,+P.+An+Hội+Tây,+TP.HCM"
                   target="_blank"
                   rel="noreferrer"
                   className="submit-btn"
@@ -246,7 +218,6 @@ function Contact() {
                 >
                   📍 Xem Đường Đi
                 </a>
-
               </div>
 
               <div
@@ -258,14 +229,13 @@ function Contact() {
                   textAlign: "center",
                 }}
               >
-
                 <h3
                   style={{
                     marginBottom: "10px",
                     color: "#4d7c4d",
                   }}
                 >
-                  🎓 Tuyển Sinh Năm Học 2026
+                  🎓 Tuyển Sinh Năm Học 2026 - 2027
                 </h3>
 
                 <p
@@ -275,23 +245,19 @@ function Contact() {
                     lineHeight: 1.7,
                   }}
                 >
-                  Nhận tư vấn miễn phí về chương trình học,
-                  học phí, lịch tham quan trường và các ưu đãi
-                  dành cho học sinh mới.
+                  Phụ huynh có thể liên hệ trực tiếp qua Hotline
+                  hoặc Zalo để được tư vấn miễn phí về chương
+                  trình học, học phí, lịch tham quan trường và
+                  các chính sách ưu đãi dành cho học sinh mới.
                 </p>
-
               </div>
-
             </div>
-
           </div>
-
         </div>
-
       </section>
-
     </div>
   )
 }
 
 export default Contact
+

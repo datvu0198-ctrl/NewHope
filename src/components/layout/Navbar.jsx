@@ -86,9 +86,41 @@ export default function Navbar() {
         </div>
 
         {/* CTA */}
-        <Link to="/contact" className="btn btn-green desktop-nav" style={{ fontSize: 14, padding: "10px 22px" }}>
-          ✨ Đăng Ký Học
-        </Link>
+<div
+  className="desktop-nav"
+  style={{
+    display: "flex",
+    alignItems: "center",
+    gap: "10px",
+  }}
+>
+  <Link
+    to="/admin"
+    style={{
+      padding: "10px 18px",
+      borderRadius: "12px",
+      textDecoration: "none",
+      background: "#5A8A5A",
+      color: "#fff",
+      fontWeight: 700,
+      fontSize: "14px",
+      transition: "0.3s",
+    }}
+  >
+    🔐 Admin
+  </Link>
+
+  <Link
+    to="/contact"
+    className="btn btn-green"
+    style={{
+      fontSize: 14,
+      padding: "10px 22px",
+    }}
+  >
+    ✨ Đăng Ký Học
+  </Link>
+</div>
 
         {/* Hamburger */}
         <button
@@ -122,9 +154,33 @@ export default function Navbar() {
               {l.name}
             </NavLink>
           ))}
-          <Link to="/contact" onClick={() => setOpen(false)} className="btn btn-green" style={{ marginTop: 8, justifyContent: "center" }}>
-            ✨ Đăng Ký Học
-          </Link>
+<Link
+  to="/admin"
+  onClick={() => setOpen(false)}
+  style={{
+    padding: "12px 16px",
+    borderRadius: "14px",
+    textDecoration: "none",
+    background: "#5A8A5A",
+    color: "#fff",
+    fontWeight: 700,
+    textAlign: "center",
+  }}
+>
+  🔐 Đăng Nhập Admin
+</Link>
+
+<Link
+  to="/contact"
+  onClick={() => setOpen(false)}
+  className="btn btn-green"
+  style={{
+    marginTop: 8,
+    justifyContent: "center",
+  }}
+>
+  ✨ Đăng Ký Học
+</Link>
         </div>
       </div>
 
